@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Travel Planner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- Animated Background -->
+    <!-- ========================================= -->
+
+    <div class="background">
+
+        <div class="blob blob1"></div>
+
+        <div class="blob blob2"></div>
+
+        <div class="blob blob3"></div>
+
+        <div class="grid-overlay"></div>
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- Landing Screen -->
+    <!-- ========================================= -->
+
+    <section id="landingScreen" class="screen active">
+
+        <div class="hero">
+
+            <span class="hero-tag">
+
+                ✈ AI Powered Travel Planner
+
+            </span>
+
+            <h1>
+
+                Explore Incredible India
+
+            </h1>
+
+            <p>
+
+                Discover beautiful destinations,
+
+                luxurious hotels,
+
+                local food,
+
+                attractions,
+
+                budget planning,
+
+                and personalized day-wise itineraries
+
+                using Artificial Intelligence.
+
+            </p>
+
+            <button id="startButton">
+
+                Start Planning →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- Question Screen -->
+    <!-- ========================================= -->
+
+    <!-- ========================================= -->
+<!-- QUESTION SCREEN -->
+<!-- ========================================= -->
+
+<section id="questionScreen" class="screen">
+
+    <div class="question-container">
+
+        <!-- Progress -->
+
+        <div class="progress-header">
+
+            <div class="progress-title">
+
+                <span id="stepText">
+
+                    Step 1 of 3
+
+                </span>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <!-- Destination -->
+
+        <div
+            id="destinationStep"
+            class="step active-step">
+
+            <h2>
+
+                📍 Where would you like to travel?
+
+            </h2>
+
+            <p>
+
+                Enter any destination in India.
+
+            </p>
+
+            <input
+
+                id="destinationInput"
+
+                type="text"
+
+                placeholder="Example : Goa"
+
+            >
+
+        </div>
+
+
+
+
+
+        <!-- Days -->
+
+        <div
+
+            id="daysStep"
+
+            class="step">
+
+            <h2>
+
+                📅 How many days?
+
+            </h2>
+
+            <p>
+
+                Tell us the duration of your trip.
+
+            </p>
+
+            <input
+
+                id="daysInput"
+
+                type="number"
+
+                min="1"
+
+                placeholder="Example : 4"
+
+            >
+
+        </div>
+
+
+
+
+
+        <!-- Budget -->
+
+        <div
+
+            id="budgetStep"
+
+            class="step">
+
+            <h2>
+
+                💰 What's your budget?
+
+            </h2>
+
+            <p>
+
+                Enter your approximate budget.
+
+            </p>
+
+            <input
+
+                id="budgetInput"
+
+                type="number"
+
+                min="1000"
+
+                placeholder="Example : 25000"
+
+            >
+
+        </div>
+
+
+
+
+
+        <!-- Navigation -->
+
+        <div class="question-buttons">
+
+            <button
+
+                id="backButton"
+
+                class="secondaryButton">
+
+                ← Back
+
+            </button>
+
+            <button
+
+                id="nextButton">
+
+                Next →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ========================================= -->
+    <!-- AI Loading Screen -->
+    <!-- ========================================= -->
+
+    <section id="loadingScreen"
+
+             class="screen">
+
+        <div class="loading-box">
+
+            <div class="loader"></div>
+
+            <h2>
+
+                AI is Planning Your Journey
+
+            </h2>
+
+            <p id="loadingMessage">
+
+                Searching beautiful destinations...
+
+            </p>
+
+        </div>
+
+    </section>
+        <!-- ========================================= -->
+    <!-- Results Dashboard -->
+    <!-- ========================================= -->
+
+    <section id="resultScreen" class="screen">
+
+        <main class="dashboard">
+
+            <!-- Header -->
+
+            <header class="dashboard-header">
+
+                <div>
+
+                    <h1>
+
+                        ✈ Your AI Travel Plan
+
+                    </h1>
+
+                    <p>
+
+                        Personalized itinerary generated by AI
+
+                    </p>
+
+                </div>
+
+                <button id="planAgainButton">
+
+                    Plan Another Trip
+
+                </button>
+
+            </header>
+
+
+
+            <!-- Destination Banner -->
+
+            <section id="destinationBanner"
+
+                     class="destination-banner">
+
+            </section>
+
+
+
+            <!-- Dashboard Grid -->
+
+            <section class="dashboard-grid">
+
+
+
+                <!-- Hotels -->
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        🏨 Hotels
+
+                    </h2>
+
+                    <div id="hotelContainer">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Local Food -->
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        🍛 Local Food
+
+                    </h2>
+
+                    <div id="foodContainer"
+
+                         class="chip-container">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Attractions -->
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        📍 Attractions
+
+                    </h2>
+
+                    <div id="placeContainer">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Best Time -->
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        🌤 Best Time to Visit
+
+                    </h2>
+
+                    <div id="bestTimeContainer">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Budget -->
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        💰 Budget Breakdown
+
+                    </h2>
+
+                    <div id="budgetContainer">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Tips -->
+
+                <div class="glass-card">
+
+                    <h2>
+
+                        💡 Travel Tips
+
+                    </h2>
+
+                    <div id="tipsContainer">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Timeline -->
+
+            <section class="glass-card timeline-card">
+
+                <h2>
+
+                    🗓 Day-wise Itinerary
+
+                </h2>
+
+                <div id="timelineContainer">
+
+                </div>
+
+            </section>
+                        <!-- Utility Buttons -->
+
+            <section class="utility-section">
+
+                <button id="copyButton">
+
+                    📋 Copy Plan
+
+                </button>
+
+                <button id="printButton">
+
+                    🖨 Print Itinerary
+
+                </button>
+
+            </section>
+
+        </main>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- Footer -->
+    <!-- ========================================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <h2>
+
+                🌍 AI Travel Planner
+
+            </h2>
+
+            <p>
+
+                Explore India with Artificial Intelligence
+
+            </p>
+
+            <p>
+
+                Built using Python • Flask • HTML • CSS • JavaScript
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- ========================================= -->
+    <!-- JavaScript -->
+    <!-- ========================================= -->
+
+    <script src="{{ url_for('static',
+    filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
